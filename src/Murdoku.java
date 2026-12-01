@@ -180,7 +180,7 @@ public class Murdoku {
             System.out.print("Columna: ");
             col = teclado.nextInt();
 
-            if (tablero[fila][col] == 'X') {
+            if (colocadosAdyacentes(fila, col)) {
                 System.out.println("No se puede colocar un personaje en una X");
             } else {
                 if (!esTransitable(fila, col)) {
@@ -194,6 +194,18 @@ public class Murdoku {
                 }
             }
         }
+    }
+
+    public static boolean colocadosAdyacentes(int fila, int col){
+        boolean check = false;
+        for (int i = 0; i < tablero.length; i++) {
+            for (int j = 0; j < tablero[0].length; j++) {
+                if (tablero[fila][j] == letras[i] || tablero[i][col] == letras[i]) {
+                    check = true;
+                }
+            }
+        }
+        return check;
     }
 
     public static void retirarPersonaje() {
