@@ -196,18 +196,6 @@ public class Murdoku {
         }
     }
 
-    public static boolean colocadosAdyacentes(int fila, int col){
-        boolean check = false;
-        for (int i = 0; i < tablero.length; i++) {
-            for (int j = 0; j < tablero[0].length; j++) {
-                if (tablero[fila][j] == letras[i] || tablero[i][col] == letras[i]) {
-                    check = true;
-                }
-            }
-        }
-        return check;
-    }
-
     public static void retirarPersonaje() {
 
         char letra;
