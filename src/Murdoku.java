@@ -64,10 +64,12 @@ public class Murdoku {
     static final String ROJO = "\u001B[41m";
     static final String AZUL = "\u001B[44m";
     static final String VERDE = "\u001B[42m";
+    static final String AMARILLO = "\u001B[43m";
     static final String RESET = "\u001B[0m";
     
     public static void main(String[] args) {
-
+        tableroOg();
+        menuAccion();
     }
 
     // Devuelve el símbolo correspondiente a un elemento
@@ -115,10 +117,25 @@ public class Murdoku {
         for (int i = 0; i < elementos.length; i++) {
             System.out.print("| ");
             for (int j = 0; j < elementos[0].length; j++) {
-                System.out.print(simboloElemento(elementos[i][j]) + " ");
+               pintar(i, j);
             }
             System.out.print(" |");
             System.out.println();
+        }
+    }
+ 
+    public static void pintar(int i, int j){
+        if(zonas[i][j]== 1){
+            System.out.print(VERDE + simboloElemento(elementos[i][j]) + " " + RESET);
+        } 
+        if(zonas[i][j]== 2){
+            System.out.print(AMARILLO + simboloElemento(elementos[i][j]) + " " + RESET);
+        } 
+        if(zonas[i][j]== 3){
+            System.out.print(AZUL+ simboloElemento(elementos[i][j]) + " " + RESET);
+        } 
+        if(zonas[i][j]== 4){
+            System.out.print(ROJO + simboloElemento(elementos[i][j]) + " " + RESET);
         }
     }
 
@@ -142,7 +159,7 @@ public class Murdoku {
             int choose = teclado.nextInt();
             switch (choose) {
                 case 1:
-                    
+                    colocarPersonaje();
                     break;
                 case 2:
                     retirarPersonaje();
@@ -154,6 +171,7 @@ public class Murdoku {
                     System.out.println("Opcion no válida");
                     break;
             }
+            tableroNew();
         } while (win);
     }
 
@@ -252,6 +270,61 @@ public class Murdoku {
 
         }
     }
+
+    public static void tableroNew(){
+        int ejeX = -1;
+        int ejeY = -1;
+        for (int i = 0; i < elementos.length; i++) {
+            System.out.print("| ");
+            for (int j = 0; j < elementos[0].length; j++) {
+                if (cordChar(ejeX, ejeY, i, j)) {
+                    ejeY = i;
+                    ejeX = j;
+                    if(zonas[i][j]== 1){
+                        System.out.print(VERDE + tablero[i][j] + " " + RESET);
+                    } 
+                    if(zonas[i][j]== 2){
+                        System.out.print(AMARILLO + tablero[i][j] + " " + RESET);
+                    } 
+                    if(zonas[i][j]== 3){
+                        System.out.print(AZUL+ tablero[i][j] + " " + RESET);
+                    } 
+                    if(zonas[i][j]== 4){
+                        System.out.print(ROJO + tablero[i][j] + " " + RESET);
+                    } 
+                } else if (i == ejeY || j == ejeX && !esTransitable(i, j)) {
+                    if(zonas[i][j]== 1){
+                        System.out.print(VERDE + 'X' + " " + RESET);
+                    } 
+                    if(zonas[i][j]== 2){
+                        System.out.print(AMARILLO + 'X' + " " + RESET);
+                    } 
+                    if(zonas[i][j]== 3){
+                        System.out.print(AZUL+ 'X' + " " + RESET);
+                    } 
+                    if(zonas[i][j]== 4){
+                        System.out.print(ROJO + 'X' + " " + RESET);
+                    } 
+                } else{
+                    pintar(i, j);
+                }
+            
+            }
+            System.out.print(" |");
+            System.out.println();
+        }
+    }
+
+    public static boolean cordChar(int ejeX, int ejeY, int i, int j){
+        for (int j2 = 0; j2 < letras.length; j2++) {
+            if(tablero[i][j] == letras[j2]){
+                return true;   
+            }
+        }
+        return false;
+    }
+
+    
 
     public static boolean finalizarPartida() {
 
