@@ -214,6 +214,7 @@ public class Murdoku {
                             tablero[fila][col] = letra;
                         }
                     }
+                    char[][] matrizX = new char[TAM][TAM];
                 }
             }
         }
@@ -280,6 +281,7 @@ public class Murdoku {
                 if (cordChar(ejeX, ejeY, i, j)) {
                     ejeY = i;
                     ejeX = j;
+                    
                     if(zonas[i][j]== 1){
                         System.out.print(VERDE + tablero[i][j] + " " + RESET);
                     } 
@@ -291,7 +293,9 @@ public class Murdoku {
                     } 
                     if(zonas[i][j]== 4){
                         System.out.print(ROJO + tablero[i][j] + " " + RESET);
-                    } 
+                    }
+                    pintarAnterX(ejeX, ejeY);
+                    pintarAnterY(ejeX, ejeY);
                 } else if (i == ejeY || j == ejeX && !esTransitable(i, j)) {
                     if(zonas[i][j]== 1){
                         System.out.print(VERDE + 'X' + " " + RESET);
@@ -324,7 +328,39 @@ public class Murdoku {
         return false;
     }
 
-    
+    public static void pintarAnterX (int ejeX, int ejeY){
+        for (int i = 0; i < ejeY; i++) {
+            if(zonas[i][ejeX]== 1){
+                System.out.print(VERDE + 'X' + " " + RESET);
+            } 
+            if(zonas[i][ejeX]== 2){
+                System.out.print(AMARILLO + 'X' + " " + RESET);
+            } 
+            if(zonas[i][ejeX]== 3){
+                System.out.print(AZUL+ 'X' + " " + RESET);
+            } 
+            if(zonas[i][ejeX]== 4){
+                System.out.print(ROJO + 'X' + " " + RESET);
+            }
+        }
+    }
+
+    public static void pintarAnterY (int ejeX, int ejeY){
+        for (int i = 0; i < ejeX; i++) {
+            if(zonas[ejeY][i]== 1){
+                System.out.print(VERDE + 'X' + " " + RESET);
+            } 
+            if(zonas[ejeY][i]== 2){
+                System.out.print(AMARILLO + 'X' + " " + RESET);
+            } 
+            if(zonas[ejeY][i]== 3){
+                System.out.print(AZUL+ 'X' + " " + RESET);
+            } 
+            if(zonas[ejeY][i]== 4){
+                System.out.print(ROJO + 'X' + " " + RESET);
+            }
+        }
+    }
 
     public static boolean finalizarPartida() {
 
