@@ -326,7 +326,7 @@ public class Murdoku {
 
     public static boolean finalizarPartida() {
 
-        boolean estanColocados = true;
+        boolean estanColocados = comprobarColocados();
         boolean finalizado = false;
 
         int filaEthan = -1;
@@ -338,10 +338,6 @@ public class Murdoku {
         char asesino = ' ';
         int indice = -1;
 
-        // llamada al método
-        estanColocados = comprobarColocados();
-
-        estanColocados = comprobarColocados();
 
         if (!estanColocados) { // al no haber personajes se imprime un mensaje indicándolo
             System.out.println("No hay personajes");
@@ -442,6 +438,11 @@ public class Murdoku {
                 return true;
 
             case 'D':
+                if(!comprobarPistaDaphne(fila, col)){
+                    System.out.println("incorrecto: Daphne tiene que estar junto a las flores y un arbol");
+                    return false;
+                }
+                return true;
 
             case 'E':
                 if (elementos[fila][col] != SILLA) {
@@ -455,15 +456,50 @@ public class Murdoku {
                     System.out.println("incorrecto: Fabian tiene que estar en el Estanque.");
                     return false;
                 }
-                    return true;
-            case 'V': 
+                return true;
+            case 'V':
                 return true;
             default:
                 return false;
-
+            }
         }
+
+        /**
+         * Se comprueban lasc cuatro casillas fila -1 +1 columna -1 + 1 que esté en la misma zona y comprueba si es flores o arbol
+         * @param fila
+         * @param col
+         * @return
+         */
+        public static boolean comprobarPistaDaphne(int fila, int col){
+
+            boolean tieneFlores=false;
+            boolean tieneArbol=false;
+            int zonaDaphne=zonas[fila][col];
+ 
+            //Casilla de arriba
+            if(fila-1>=0 && zonas[fila-1][col]==zonaDaphne){
+                if(elementos[fila-1][col]==FLORES) tieneFlores=true;
+                if(elementos[fila-1][col]==ARBOL) tieneArbol=true;
+            
+            }
+            //casilla de abajo
+            if(fila+1<TAM && zonas[fila+1][col]==zonaDaphne){
+                if(elementos[fila+1][col]==FLORES) tieneFlores=true;
+                if(elementos[fila+1][col]==ARBOL) tieneArbol=true;
+            }
+            //casilla izquierda
+            if(col-1>=0 && zonas[fila][col-1]==zonaDaphne){
+                if(elementos[fila][col-1]==FLORES) tieneFlores=true;
+                if(elementos[fila][col-1]==ARBOL) tieneArbol=true;
+            }
+            //casilla derecha
+            if(col+1<TAM && zonas[fila][col+1]==zonaDaphne){
+                if(elementos[fila][col+1]==FLORES) tieneFlores=true;
+                if(elementos[fila][col+1]==ARBOL) tieneArbol=true;
+            }
+        
+
+         return tieneFlores && tieneArbol;
     }
-
-
 
 }
