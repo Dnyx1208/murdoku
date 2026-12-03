@@ -424,19 +424,19 @@ public class Murdoku {
 
             case 'A':
                 if (elementos[fila][col] != ALFOMBRA) {
-                    System.out.println("incorrecto: Avery debe estar en la alfombra");
+                    System.out.println("incorrecto: Avery tiene que estar en la alfombra");
                     return false;
                 }
                 return true;
             case 'B':
                 if (elementos[fila][col] != SILLA && zonas[fila][col] != CENADOR) {
-                    System.out.println("incorrecto: Bruno debe estar en la silla dentro de el cenador: ");
+                    System.out.println("incorrecto: Bruno tiene que estar en la silla dentro de el cenador ");
                     return false;
                 }
                 return true;
             case 'C':
                 if (zonas[fila][col] != PICNIC) {
-                    System.out.println("incorrecto: Christian debe estar en el picnic: ");
+                    System.out.println("incorrecto: Christian tiene que estar en el picnic");
                     return false;
                 }
                 return true;
@@ -444,31 +444,26 @@ public class Murdoku {
             case 'D':
 
             case 'E':
-            case 'F':
-
-        }
-    }
-
-    public static int buscarIndicePersonaje(char letra) {
-        for (int i = 0; i < letras.length; i++) {
-            if (letras[i] == letra) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public static int buscarFilaPersonaje(char letra) {
-
-        for (int i = 0; i < TAM; i++) {
-            for (int j = 0; j < TAM; j++) {
-
-                if (tablero[i][j] == letra) {
-                    return i;
+                if (elementos[fila][col] != SILLA) {
+                    System.out.println("incorrecto: Ethan tiene que estar sentado en una silla");
+                    return false;
                 }
-            }
+                return true;
+
+            case 'F':
+                if (zonas[fila][col] != ESTANQUE) {
+                    System.out.println("incorrecto: Fabian tiene que estar en el Estanque.");
+                    return false;
+                }
+                    return true;
+            case 'V': 
+                return true;
+            default:
+                return false;
+
         }
-        return -1;
     }
+
+
 
 }
