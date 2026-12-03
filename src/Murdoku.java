@@ -422,4 +422,44 @@ public class Murdoku {
 
     }
 
+    public static boolean comprobarPista(char letra, int fila ,int col){
+
+        switch(letra){
+
+            case 'A': 
+                    if(elementos[fila][col]!=ALFOMBRA){
+                        System.out.println("incorrecto: Avery debe estar en la alfombra");
+                        return false;
+                    }
+                    return true;
+            case 'B': 
+                    if(elementos[fila][col]!=SILLA && zonas[fila][col]!=CENADOR){
+                       System.out.println("incorrecto: Bruno debe estar en la silla dentro de el cenador: ");
+                       return false;
+                    }
+                    return true;
+            case 'C':
+                    if(zonas[fila][col]!=PICNIC){
+                        System.out.println("incorrecto: Christian debe estar en el picnic: ");
+                        return false;
+                    }
+                    return true;
+
+            case 'D': 
+
+            case 'E':
+            case 'F':
+
+        }
+    }
+
+    public static int buscarIndicePersonaje(char letra){
+        for (int i = 0; i < letras.length; i++) {
+             if(letras[i]==letra){
+                return i;
+             }
+        }
+        return -1;
+    }
+
 }
