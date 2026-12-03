@@ -66,7 +66,7 @@ public class Murdoku {
     static final String VERDE = "\u001B[42m";
     static final String AMARILLO = "\u001B[43m";
     static final String RESET = "\u001B[0m";
-    
+
     public static void main(String[] args) {
         tableroOg();
         menuAccion();
@@ -113,33 +113,33 @@ public class Murdoku {
 
     }
 
-    public static void tableroOg(){
+    public static void tableroOg() {
         for (int i = 0; i < elementos.length; i++) {
             System.out.print("| ");
             for (int j = 0; j < elementos[0].length; j++) {
-               pintar(i, j);
+                pintar(i, j);
             }
             System.out.print(" |");
             System.out.println();
         }
     }
- 
-    public static void pintar(int i, int j){
-        if(zonas[i][j]== 1){
+
+    public static void pintar(int i, int j) {
+        if (zonas[i][j] == 1) {
             System.out.print(VERDE + simboloElemento(elementos[i][j]) + " " + RESET);
-        } 
-        if(zonas[i][j]== 2){
+        }
+        if (zonas[i][j] == 2) {
             System.out.print(AMARILLO + simboloElemento(elementos[i][j]) + " " + RESET);
-        } 
-        if(zonas[i][j]== 3){
-            System.out.print(AZUL+ simboloElemento(elementos[i][j]) + " " + RESET);
-        } 
-        if(zonas[i][j]== 4){
+        }
+        if (zonas[i][j] == 3) {
+            System.out.print(AZUL + simboloElemento(elementos[i][j]) + " " + RESET);
+        }
+        if (zonas[i][j] == 4) {
             System.out.print(ROJO + simboloElemento(elementos[i][j]) + " " + RESET);
         }
     }
 
-    public static void mostrarPersonajes(){
+    public static void mostrarPersonajes() {
         System.out.println("Avery: Estaba sobre una alfombra");
         System.out.println("Bruno: Estaba sentado en una silla en el cenador");
         System.out.println("Christian: Estaba en zona de picnic");
@@ -149,7 +149,7 @@ public class Murdoku {
         System.out.println("Vicky: Estaba sola con el asesino");
     }
 
-    public static void menuAccion(){
+    public static void menuAccion() {
         do {
             System.out.println("¿Que deseas hacer?");
             System.out.println("------------------");
@@ -165,7 +165,7 @@ public class Murdoku {
                     retirarPersonaje();
                     break;
                 case 3:
-                    
+
                     break;
                 default:
                     System.out.println("Opcion no válida");
@@ -175,7 +175,7 @@ public class Murdoku {
         } while (win);
     }
 
-    public static void colocarPersonaje(){
+    public static void colocarPersonaje() {
         char letra;
         int indice = -1; // índice centinela
         int fila = -1;
@@ -186,7 +186,7 @@ public class Murdoku {
 
         for (int i = 0; i < letras.length; i++) {
 
-            if (letras[i] == letra) { 
+            if (letras[i] == letra) {
                 indice = i;
             }
         }
@@ -219,7 +219,7 @@ public class Murdoku {
         }
     }
 
-    public static boolean colocadosAdyacentes(int fila, int col){
+    public static boolean colocadosAdyacentes(int fila, int col) {
         boolean check = false;
         for (int i = 0; i < tablero.length; i++) {
             for (int j = 0; j < tablero[0].length; j++) {
@@ -271,7 +271,7 @@ public class Murdoku {
         }
     }
 
-    public static void tableroNew(){
+    public static void tableroNew() {
         int ejeX = -1;
         int ejeY = -1;
         for (int i = 0; i < elementos.length; i++) {
@@ -280,51 +280,49 @@ public class Murdoku {
                 if (cordChar(ejeX, ejeY, i, j)) {
                     ejeY = i;
                     ejeX = j;
-                    if(zonas[i][j]== 1){
+                    if (zonas[i][j] == 1) {
                         System.out.print(VERDE + tablero[i][j] + " " + RESET);
-                    } 
-                    if(zonas[i][j]== 2){
+                    }
+                    if (zonas[i][j] == 2) {
                         System.out.print(AMARILLO + tablero[i][j] + " " + RESET);
-                    } 
-                    if(zonas[i][j]== 3){
-                        System.out.print(AZUL+ tablero[i][j] + " " + RESET);
-                    } 
-                    if(zonas[i][j]== 4){
+                    }
+                    if (zonas[i][j] == 3) {
+                        System.out.print(AZUL + tablero[i][j] + " " + RESET);
+                    }
+                    if (zonas[i][j] == 4) {
                         System.out.print(ROJO + tablero[i][j] + " " + RESET);
-                    } 
+                    }
                 } else if (i == ejeY || j == ejeX && !esTransitable(i, j)) {
-                    if(zonas[i][j]== 1){
+                    if (zonas[i][j] == 1) {
                         System.out.print(VERDE + 'X' + " " + RESET);
-                    } 
-                    if(zonas[i][j]== 2){
+                    }
+                    if (zonas[i][j] == 2) {
                         System.out.print(AMARILLO + 'X' + " " + RESET);
-                    } 
-                    if(zonas[i][j]== 3){
-                        System.out.print(AZUL+ 'X' + " " + RESET);
-                    } 
-                    if(zonas[i][j]== 4){
+                    }
+                    if (zonas[i][j] == 3) {
+                        System.out.print(AZUL + 'X' + " " + RESET);
+                    }
+                    if (zonas[i][j] == 4) {
                         System.out.print(ROJO + 'X' + " " + RESET);
-                    } 
-                } else{
+                    }
+                } else {
                     pintar(i, j);
                 }
-            
+
             }
             System.out.print(" |");
             System.out.println();
         }
     }
 
-    public static boolean cordChar(int ejeX, int ejeY, int i, int j){
+    public static boolean cordChar(int ejeX, int ejeY, int i, int j) {
         for (int j2 = 0; j2 < letras.length; j2++) {
-            if(tablero[i][j] == letras[j2]){
-                return true;   
+            if (tablero[i][j] == letras[j2]) {
+                return true;
             }
         }
         return false;
     }
-
-    
 
     public static boolean finalizarPartida() {
 
@@ -336,21 +334,19 @@ public class Murdoku {
         int filaVicky = -1;
         int colVicky = -1;
 
-        int personasEnZona=0;
-        char asesino=' ';
-        int indice=-1;
+        int personasEnZona = 0;
+        char asesino = ' ';
+        int indice = -1;
 
         // llamada al método
-        estanColocados = comprobarColocados();   
-        
         estanColocados = comprobarColocados();
 
-           
-        
+        estanColocados = comprobarColocados();
+
         if (!estanColocados) { // al no haber personajes se imprime un mensaje indicándolo
             System.out.println("No hay personajes");
 
-        } else { // si hay personajes en el tablero el valor de los tres se guardan en sus filas 
+        } else { // si hay personajes en el tablero el valor de los tres se guardan en sus filas
             for (int i = 0; i < TAM; i++) {
                 for (int j = 0; j < TAM; j++) {
                     if (tablero[i][j] == 'E') {
@@ -365,42 +361,42 @@ public class Murdoku {
                     }
                 }
             }
-        
-        if(filaFabian>=filaEthan){ // se comprueba si fabián está al norte de ethan
 
-            System.out.println("Fabian no esta al norte de Ethan");
-        }else{//si no se obtiene la zona de vicky
-            int zonaVicky=zonas[filaVicky][colVicky];
+            if (filaFabian >= filaEthan) { // se comprueba si fabián está al norte de ethan
 
-            for(int i=0; i<TAM; i++){
-                for(int j=0; j<TAM;j++){
-            //si la casilla es zona de vicky y está ocupada se incrementa el contador 
-            if(zonas[i][j]==zonaVicky && tablero[i][j] != ' '){
-                  
-                personasEnZona++;
-                           
-                if(tablero[i][j] !='V'){ //si en la casilla no está vicky es el sospechoso
-                    asesino=tablero[i][j];
-                }
-              }
-           } 
-            }
+                System.out.println("Fabian no esta al norte de Ethan");
+            } else {// si no se obtiene la zona de vicky
+                int zonaVicky = zonas[filaVicky][colVicky];
 
-            if(personasEnZona !=2){ //si solo hay dos personas en la casilla se imprime el mensaje
-                System.out.println("Vicky debe estar sola con el asesino");
-            }else{//se obtiene el nombre del asesino buscando su posición en el array de letras
-                for(int i=0; i<letras.length; i++){
-                    if(letras[i]==asesino){
-                        indice=i;
+                for (int i = 0; i < TAM; i++) {
+                    for (int j = 0; j < TAM; j++) {
+                        // si la casilla es zona de vicky y está ocupada se incrementa el contador
+                        if (zonas[i][j] == zonaVicky && tablero[i][j] != ' ') {
+
+                            personasEnZona++;
+
+                            if (tablero[i][j] != 'V') { // si en la casilla no está vicky es el sospechoso
+                                asesino = tablero[i][j];
+                            }
+                        }
                     }
                 }
 
-                System.out.println("El asesino es : " + nombres[indice]);
-                finalizado=true; // la partida finaliza 
+                if (personasEnZona != 2) { // si solo hay dos personas en la casilla se imprime el mensaje
+                    System.out.println("Vicky debe estar sola con el asesino");
+                } else {// se obtiene el nombre del asesino buscando su posición en el array de letras
+                    for (int i = 0; i < letras.length; i++) {
+                        if (letras[i] == asesino) {
+                            indice = i;
+                        }
+                    }
+
+                    System.out.println("El asesino es : " + nombres[indice]);
+                    finalizado = true; // la partida finaliza
+                }
             }
-        } 
-       
-    }
+
+        }
 
         return finalizado;
     }
@@ -422,30 +418,30 @@ public class Murdoku {
 
     }
 
-    public static boolean comprobarPista(char letra, int fila ,int col){
+    public static boolean comprobarPista(char letra, int fila, int col) {
 
-        switch(letra){
+        switch (letra) {
 
-            case 'A': 
-                    if(elementos[fila][col]!=ALFOMBRA){
-                        System.out.println("incorrecto: Avery debe estar en la alfombra");
-                        return false;
-                    }
-                    return true;
-            case 'B': 
-                    if(elementos[fila][col]!=SILLA && zonas[fila][col]!=CENADOR){
-                       System.out.println("incorrecto: Bruno debe estar en la silla dentro de el cenador: ");
-                       return false;
-                    }
-                    return true;
+            case 'A':
+                if (elementos[fila][col] != ALFOMBRA) {
+                    System.out.println("incorrecto: Avery debe estar en la alfombra");
+                    return false;
+                }
+                return true;
+            case 'B':
+                if (elementos[fila][col] != SILLA && zonas[fila][col] != CENADOR) {
+                    System.out.println("incorrecto: Bruno debe estar en la silla dentro de el cenador: ");
+                    return false;
+                }
+                return true;
             case 'C':
-                    if(zonas[fila][col]!=PICNIC){
-                        System.out.println("incorrecto: Christian debe estar en el picnic: ");
-                        return false;
-                    }
-                    return true;
+                if (zonas[fila][col] != PICNIC) {
+                    System.out.println("incorrecto: Christian debe estar en el picnic: ");
+                    return false;
+                }
+                return true;
 
-            case 'D': 
+            case 'D':
 
             case 'E':
             case 'F':
@@ -453,11 +449,24 @@ public class Murdoku {
         }
     }
 
-    public static int buscarIndicePersonaje(char letra){
+    public static int buscarIndicePersonaje(char letra) {
         for (int i = 0; i < letras.length; i++) {
-             if(letras[i]==letra){
+            if (letras[i] == letra) {
                 return i;
-             }
+            }
+        }
+        return -1;
+    }
+
+    public static int buscarFilaPersonaje(char letra) {
+
+        for (int i = 0; i < TAM; i++) {
+            for (int j = 0; j < TAM; j++) {
+
+                if (tablero[i][j] == letra) {
+                    return i;
+                }
+            }
         }
         return -1;
     }
