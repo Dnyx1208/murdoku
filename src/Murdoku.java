@@ -16,7 +16,7 @@ public class Murdoku {
     static final int ALFOMBRA = 2;
     static final int ARBOL = 3;
     static final int FLORES = 4;
-    static final int PIEDRA = 5;
+    static final int PIEDRA =
     static final int MESA = 6;
 
     static Scanner teclado = new Scanner(System.in);
@@ -66,6 +66,8 @@ public class Murdoku {
     static final String VERDE = "\u001B[42m";
     static final String AMARILLO = "\u001B[43m";
     static final String RESET = "\u001B[0m";
+
+    static char[][] matrizX = new char[TAM][TAM];
     
     public static void main(String[] args) {
         tableroOg();
@@ -172,7 +174,7 @@ public class Murdoku {
                     break;
             }
             tableroNew();
-        } while (win);
+        } while (!win);
     }
 
     public static void colocarPersonaje(){
@@ -214,7 +216,7 @@ public class Murdoku {
                             tablero[fila][col] = letra;
                         }
                     }
-                    char[][] matrizX = new char[TAM][TAM];
+                    matrizX = new char[TAM][TAM];
                 }
             }
         }
@@ -273,15 +275,18 @@ public class Murdoku {
     }
 
     public static void tableroNew(){
-        int ejeX = -1;
-        int ejeY = -1;
+        for (int j2 = 0; j2 < tablero.length; j2++) {
+            for (int k = 0; k < tablero[0].length; k++) {
+                if (cordChar(j2, k)) {
+                    pintarX(j2, k, tablero);
+                }
+            }
+        }
+
         for (int i = 0; i < elementos.length; i++) {
             System.out.print("| ");
             for (int j = 0; j < elementos[0].length; j++) {
-                if (cordChar(ejeX, ejeY, i, j)) {
-                    ejeY = i;
-                    ejeX = j;
-                    
+                if (cordChar(i, j)) {
                     if(zonas[i][j]== 1){
                         System.out.print(VERDE + tablero[i][j] + " " + RESET);
                     } 
@@ -294,9 +299,7 @@ public class Murdoku {
                     if(zonas[i][j]== 4){
                         System.out.print(ROJO + tablero[i][j] + " " + RESET);
                     }
-                    pintarAnterX(ejeX, ejeY);
-                    pintarAnterY(ejeX, ejeY);
-                } else if (i == ejeY || j == ejeX && !esTransitable(i, j)) {
+                } else if (matrizX[i][j] == 'X') {
                     if(zonas[i][j]== 1){
                         System.out.print(VERDE + 'X' + " " + RESET);
                     } 
@@ -319,7 +322,7 @@ public class Murdoku {
         }
     }
 
-    public static boolean cordChar(int ejeX, int ejeY, int i, int j){
+    public static boolean cordChar(int i, int j){
         for (int j2 = 0; j2 < letras.length; j2++) {
             if(tablero[i][j] == letras[j2]){
                 return true;   
@@ -328,37 +331,13 @@ public class Murdoku {
         return false;
     }
 
-    public static void pintarAnterX (int ejeX, int ejeY){
-        for (int i = 0; i < ejeY; i++) {
-            if(zonas[i][ejeX]== 1){
-                System.out.print(VERDE + 'X' + " " + RESET);
-            } 
-            if(zonas[i][ejeX]== 2){
-                System.out.print(AMARILLO + 'X' + " " + RESET);
-            } 
-            if(zonas[i][ejeX]== 3){
-                System.out.print(AZUL+ 'X' + " " + RESET);
-            } 
-            if(zonas[i][ejeX]== 4){
-                System.out.print(ROJO + 'X' + " " + RESET);
-            }
-        }
-    }
+    public static void pintarX (int i, int j, char[][] matrizX){
+        for (int j2 = 0; j2 < matrizX.length; j2++) {
+            matrizX[i][j2] = 'X';
 
-    public static void pintarAnterY (int ejeX, int ejeY){
-        for (int i = 0; i < ejeX; i++) {
-            if(zonas[ejeY][i]== 1){
-                System.out.print(VERDE + 'X' + " " + RESET);
-            } 
-            if(zonas[ejeY][i]== 2){
-                System.out.print(AMARILLO + 'X' + " " + RESET);
-            } 
-            if(zonas[ejeY][i]== 3){
-                System.out.print(AZUL+ 'X' + " " + RESET);
-            } 
-            if(zonas[ejeY][i]== 4){
-                System.out.print(ROJO + 'X' + " " + RESET);
-            }
+        }
+        for (int j2 = 0; j2 < matrizX.length; j2++) {
+            matrizX[j2][j] = 'X';
         }
     }
 
